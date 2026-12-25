@@ -105,7 +105,7 @@ export default function Navbar({
       <div className="max-w-[1440px] mx-auto px-3 sm:px-8 h-14 sm:h-[70px] flex items-center justify-between gap-2 sm:gap-3 min-w-0">
         {/* Left: Brand Logo */}
         <Link to="/" onClick={() => onTabChange?.('home')} className="flex items-center gap-2 shrink-0 group">
-          <span className="font-display text-2xl sm:text-4xl tracking-wider text-[#E50914] group-hover:text-[#f40612] transition select-none">
+          <span className="sf-nav-brand font-display text-2xl sm:text-4xl tracking-wider text-[#E50914] group-hover:text-[#f40612] select-none">
             STREAMFLIX
           </span>
         </Link>
@@ -121,11 +121,12 @@ export default function Navbar({
               <button
                 key={tab.id}
                 type="button"
+                data-active={isActive ? 'true' : 'false'}
                 onClick={() => handleTabClick(tab.id)}
-                className={`px-4 py-1.5 rounded-full text-xs lg:text-sm font-medium transition-all cursor-pointer ${
+                className={`sf-nav-item px-4 py-1.5 rounded-full text-xs lg:text-sm font-medium cursor-pointer ${
                   isActive
                     ? 'bg-white text-[#141414] font-semibold shadow-sm'
-                    : 'text-neutral-200 hover:text-white hover:bg-white/10'
+                    : 'text-neutral-200'
                 }`}
               >
                 {tab.label}
@@ -187,7 +188,7 @@ export default function Navbar({
                   type="button"
                   onClick={() => setSearchOpen(true)}
                   aria-label="Search"
-                  className="p-1.5 sm:p-2 rounded-full text-neutral-200 hover:text-white hover:bg-white/15 transition cursor-pointer"
+                  className="sf-nav-icon p-1.5 sm:p-2 rounded-full text-neutral-200 hover:text-white hover:bg-white/15 cursor-pointer"
                 >
                   <Search className="w-[18px] h-[18px] sm:w-5 sm:h-5" />
                 </button>
@@ -202,7 +203,7 @@ export default function Navbar({
               onClick={() => setOpenMenu((prev) => (prev === 'categories' ? null : 'categories'))}
               aria-label="Browse categories"
               title="Categories & Languages"
-              className={`p-2 rounded-full transition cursor-pointer ${
+              className={`sf-nav-icon p-2 rounded-full cursor-pointer ${
                 openMenu === 'categories' || selectedGenre !== 'All' || selectedLanguage !== 'All'
                   ? 'bg-white/20 text-white'
                   : 'text-neutral-200 hover:text-white hover:bg-white/15'
@@ -322,7 +323,7 @@ export default function Navbar({
                 setOpenMenu((prev) => (prev === 'notifications' ? null : 'notifications'))
               }
               aria-label="Notifications"
-              className={`relative p-1.5 sm:p-2 rounded-full transition cursor-pointer ${
+              className={`sf-nav-icon relative p-1.5 sm:p-2 rounded-full cursor-pointer ${
                 openMenu === 'notifications'
                   ? 'bg-white/20 text-white'
                   : 'text-neutral-200 hover:text-white hover:bg-white/15'
@@ -464,7 +465,7 @@ export default function Navbar({
                   setOpenMenu(null);
                   openAuthModal({ mode: 'login' });
                 }}
-                className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3 sm:px-3.5 py-1.5 rounded-full bg-[#E50914] sm:bg-white/10 hover:bg-[#f40612] sm:hover:bg-white/20 border border-[#E50914] sm:border-white/20 text-xs sm:text-sm font-semibold text-white transition cursor-pointer"
+                className="sf-nav-signin inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3 sm:px-3.5 py-1.5 rounded-full bg-[#E50914] sm:bg-white/10 hover:bg-[#f40612] sm:hover:bg-white/20 border border-[#E50914] sm:border-white/20 text-xs sm:text-sm font-semibold text-white cursor-pointer"
               >
                 <LogIn className="w-3.5 h-3.5 hidden sm:inline" />
                 <span>Sign In</span>
@@ -475,7 +476,7 @@ export default function Navbar({
                   setOpenMenu(null);
                   openAuthModal({ mode: 'signup' });
                 }}
-                className="hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 px-4 py-1.5 rounded-full bg-[#E50914] hover:bg-[#f40612] text-sm font-semibold text-white shadow-md shadow-[#E50914]/25 transition cursor-pointer"
+                className="sf-nav-signup hidden sm:inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 px-4 py-1.5 rounded-full bg-[#E50914] hover:bg-[#f40612] text-sm font-semibold text-white shadow-md shadow-[#E50914]/25 cursor-pointer"
               >
                 <UserPlus className="w-3.5 h-3.5" />
                 <span>Sign Up</span>
@@ -494,11 +495,12 @@ export default function Navbar({
               <button
                 key={tab.id}
                 type="button"
+                data-active={isActive ? 'true' : 'false'}
                 onClick={() => handleTabClick(tab.id)}
-                className={`whitespace-nowrap shrink-0 px-3.5 py-1 rounded-full text-xs font-medium border transition ${
+                className={`sf-nav-item whitespace-nowrap shrink-0 px-3.5 py-1 rounded-full text-xs font-medium border ${
                   isActive
                     ? 'bg-white text-black border-white font-semibold'
-                    : 'bg-black/45 text-neutral-200 border-white/20 hover:bg-white/10'
+                    : 'bg-black/45 text-neutral-200 border-white/20'
                 }`}
               >
                 {tab.label}

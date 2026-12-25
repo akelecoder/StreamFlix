@@ -422,17 +422,22 @@ export default function Home() {
       <footer className="border-t border-white/10 bg-black/50 py-8 px-4 sm:px-8">
         <div className="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500">
           <div className="flex items-center gap-2">
-            <span className="font-display text-xl text-[#E50914] tracking-wider">STREAMFLIX</span>
-            <span>• Stream Anytime, Anywhere</span>
+            <span className="sf-footer-brand font-display text-xl text-[#E50914] tracking-wider">
+              STREAMFLIX
+            </span>
+            <span>
+              <span aria-hidden="true">• </span>
+              <span className="sf-footer-tagline">Stream Anytime, Anywhere</span>
+            </span>
           </div>
           <div className="flex items-center gap-5">
-            <Link to="/login" className="hover:text-neutral-300 transition">
+            <Link to="/login" className="sf-footer-link">
               User Sign In
             </Link>
-            <Link to="/signup" className="hover:text-neutral-300 transition">
+            <Link to="/signup" className="sf-footer-link">
               Sign Up
             </Link>
-            <Link to="/admin/login" className="hover:text-[#E50914] transition">
+            <Link to="/admin/login" className="sf-footer-link">
               Admin Portal
             </Link>
           </div>
