@@ -438,9 +438,20 @@ export default function Home() {
           </div>
         </div>
         <div className="max-w-[1440px] mx-auto mt-5 pt-4 border-t border-white/5 text-center">
-          <p className="text-[11px] sm:text-xs text-neutral-500 tracking-wide">
-            Built by Aakash Kumar
-          </p>
+          <div className="sf-footer-credit">
+            <span>
+              Built by <strong className="sf-credit-name">Aakash Kumar</strong>
+            </span>
+            <span className="sf-credit-sep" aria-hidden="true">
+              •
+            </span>
+            <span className="sf-first-user-pill">
+              <span className="sf-pulse-dot" aria-hidden="true" />
+              <span className="sf-pill-label">First User</span>
+              <span className="sf-pill-rank">#1</span>
+              <strong className="sf-pill-name">Vasu</strong>
+            </span>
+          </div>
         </div>
       </footer>
 
